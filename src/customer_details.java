@@ -8,35 +8,39 @@ public class customer_details extends JFrame implements ActionListener {
 
     JTable t1;
     JButton b1;
-    String x[] = { "Name", "Meter No", "Address", "State", "City", "Email", "Phone" };
-    String y[][] = new String[100][7];
+    String x[] = { "Name", "Meter No", "Address", "City", "District", "State", "Email", "Phone" };
+    String y[][] = new String[100][8];
     int i = 0, j = 0;
 
-    customer_details() {
+    public customer_details() {
         super("Customer Details Directory");
-        setSize(1000, 600);
+        setSize(1200, 600);
         setLocationRelativeTo(null);
         getContentPane().setBackground(Color.WHITE);
 
         try {
             conn c1 = new conn();
-            String s1 = "select * from emp";
+            // Fetching exactly 100 records as requested
+            String s1 = "select * from customer limit 100";
             ResultSet rs = c1.s.executeQuery(s1);
-            while (rs.next()) {
+            while (rs.next() && i < 100) {
                 y[i][j++] = rs.getString("name");
                 y[i][j++] = rs.getString("meter_number");
                 y[i][j++] = rs.getString("address");
-                y[i][j++] = rs.getString("state");
                 y[i][j++] = rs.getString("city");
+                y[i][j++] = rs.getString("district");
+                y[i][j++] = rs.getString("state");
                 y[i][j++] = rs.getString("email");
                 y[i][j++] = rs.getString("phone");
                 i++;
                 j = 0;
             }
             t1 = new JTable(y, x);
-            t1.setRowHeight(25);
+            t1.setRowHeight(30);
             t1.setFont(new Font("Tahoma", Font.PLAIN, 14));
             t1.getTableHeader().setFont(new Font("Tahoma", Font.BOLD, 14));
+            t1.getTableHeader().setBackground(new Color(33, 150, 243));
+            t1.getTableHeader().setForeground(Color.WHITE);
 
         } catch (Exception e) {
             e.printStackTrace();

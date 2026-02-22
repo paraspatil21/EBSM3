@@ -33,17 +33,40 @@ CREATE TABLE IF NOT EXISTS tax (
     gst VARCHAR(20)
 );
 
--- 4. Bill Table
-CREATE TABLE IF NOT EXISTS bill (
-    meter_number VARCHAR(50), 
-    month VARCHAR(50), 
-    units VARCHAR(50), 
-    amount VARCHAR(50)
-);
+-- 4. Bills Table (Detailed History)
+CREATE TABLE IF NOT EXISTS bills (
+    bill_id INT PRIMARY KEY AUTO_INCREMENT,
+    meter_number VARCHAR(20),
+    consumer_name VARCHAR(100),
+    month VARCHAR(20),
+    year INT,
+    units INT,
+    amount DOUBLE,
+    status VARCHAR(20) DEFAULT 'Not Paid',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (meter_number, month, year)
+) ENGINE=InnoDB;
+
+-- 5. Paid Bills Table (Payment History)
+CREATE TABLE IF NOT EXISTS paid_bills (
+    payment_id INT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(100),
+    meter_number VARCHAR(20),
+    month VARCHAR(20),
+    year INT,
+    amount DOUBLE,
+    upi_id VARCHAR(100),
+    payment_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
 
 -- Default Data Seeding
 -- Insert Default Admin
 INSERT INTO login (username, password) VALUES ('admin', 'admin');
 
--- Insert Base Tax Configurations (required for bill generation)
+-- Insert Dummy Customers for demo (1001-1012)
+INSERT INTO emp (name, meter_number, address, state, city, email, phone) VALUES 
+('Customer 1001', '1001', 'Address 1', 'State 1', 'City 1', 'c1@test.com', '1234567890'),
+('Customer 1012', '1012', 'Address 12', 'State 12', 'City 12', 'c12@test.com', '1234567801');
+
+-- Insert Base Tax Configurations
 INSERT INTO tax VALUES ('Outside', 'Indoor', '011', 'Normal', '30', '250', '200', '150', '100');
